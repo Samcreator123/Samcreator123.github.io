@@ -1,0 +1,28 @@
+url: https://samcreator123.github.io
+
+plugins:
+  - jekyll-sitemap
+
+# 檔案照常上線，只是不列入 sitemap
+defaults:
+  - scope:
+      path: learning
+    values:
+      sitemap: false
+  - scope:
+      path: html-template
+    values:
+      sitemap: false
+  - scope:
+      path: coding/tp.html
+    values:
+      sitemap: false
+  - scope:
+      path: googlee76777c65406ed2b.html
+    values:
+      sitemap: false
+
+# 不發布到網站
+exclude:
+  - CLAUDE.md
+  - skill-spinoffs
