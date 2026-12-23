@@ -1,0 +1,7 @@
+# Claude Code 本機設定
+CLAUDE.md
+.claude/
+.agent/
+
+# Skill 衍生產物
+skill-spinoffs/
