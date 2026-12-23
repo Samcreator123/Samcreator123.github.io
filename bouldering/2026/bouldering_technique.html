@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抱石動作圖解 | 用動畫看懂 28 個動作 | Bouldering Technique</title>
+    <meta name="description" content="用動畫拆解 28 個抱石動作和 13 個變體，逐步看重心怎麼移動、手腳怎麼出力，並整理出手前怎麼選動作、兩個動作都行時怎麼取捨。">
+    <link rel="icon" href="/icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/note.css">
+    <link rel="stylesheet" href="/css/interactive/bouldering.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap" rel="stylesheet">
+    <script>
+        (function() {
+          var theme = localStorage.getItem('theme') || (window.matchMedia("(prefers-color-scheme: dark)").matches ? 'dark' : 'light');
+          document.documentElement.classList.add(theme + '-theme');
+        })();
+      </script>
+</head>
+<body>
+    <div class="note-content">
+        <aside id="outline">
+            <section class="outline">
+                <ul>
+                    <li class="outline-level-1"><a id="outline.1">前言</a></li>
+                    <li class="outline-level-1"><a id="outline.2">怎麼選動作</a></li>
+                    <ul>
+                        <li class="outline-level-2"><a id="outline.2-1">出手前的四個問題</a></li>
+                        <li class="outline-level-2"><a id="outline.2-2">兩個動作怎麼選</a></li>
+                        <li class="outline-level-2"><a id="outline.2-3">怎麼練判斷力</a></li>
+                    </ul>
+                    <li class="outline-level-1"><a id="outline.3">動畫播放器</a></li>
+                    <li class="outline-level-1"><a id="outline.4">免責聲明</a></li>
+                </ul>
+            </section>
+        </aside>
+        <main id="main-content">
+            <div id="header-template"></div>
+
+            <article>
+                <h2 class="note-title">抱石動作圖解 | Bouldering Technique</h2>
+                <section class="date-and-tags">
+                    <section class="date">
+                        <span class="date">2026-12-23</span>
+                    </section>
+                    <section class="tags">
+                        <span class="tag"><a href="/bouldering/tags/technique.html">抱石技巧</a></span>
+                    </section>
+                </section>
+                <hr>
+
+                <section class="abstract">
+                    <img src="/image/2026/bouldering_technique_1.webp" alt="旗式的動畫畫面：雙手抓點，右腳踩點，左腿從後面伸到右側。粉紅圓點是重心，虛線是重心移動的路徑。">
+                    <p class="img_description">旗式（back flag）：左腿伸到右後方，把重心帶回支撐腳上方。截自本文的動畫播放器</p>
+                </section>
+
+                <section class="chapter1">
+                    <div id="anchor.1"></div>
+                    <h2 class="primary_header">前言</h2>
+                    <p>因為沒有找到教材，所以想說自己做一份，也讓自己學習。</p>
+                    <p>這個系列照著一次抱石的流程，分成五篇：</p>
+                    <ul>
+                        <li><a href="/bouldering/2026/bouldering_warmup_cooldown.html">暖身與收身</a>：爬之前和爬完後要做的動作。</li>
+                        <li><a href="/bouldering/2026/bouldering_route_reading.html">讀線與重心</a>：上牆前怎麼看路線，移動時重心放在哪裡。</li>
+                        <li>動作圖解（本篇）：怎麼選動作，以及每個動作的動畫拆解。</li>
+                        <li><a href="/bouldering/2026/bouldering_beginner_routes.html">入門路線 V2–V4</a>：6 條自行設計的示範路線。</li>
+                        <li><a href="/bouldering/2026/bouldering_practice.html">情境練習</a>：24 題看圖選動作。</li>
+                    </ul>
+                    <p>本篇的<a href="#anchor.3">動畫播放器</a>收錄 28 個動作和 13 個變體，可以一步一步看重心往哪裡移、手腳各出多少力。</p>
+                    <p>文中的次數、秒數和動作說明是一般性的整理，不一定適合每個人。上牆前請先看過<a href="#anchor.4">免責聲明</a>，練習中感到疼痛就停。</p>
+                </section>
+                <hr>
+
+                <section class="chapter2">
+                    <div id="anchor.2"></div>
+                    <h2 class="primary_header">怎麼選動作</h2>
+                    <p>點動作名稱，會跳到下面的播放器並切換到那個動作。</p>
+                    <div id="anchor.2-1"></div>
+                    <h3>出手前，依序問四個問題</h3>
+                    <div class="interactive-climb">
+                        <div class="climb-ask">
+                            <h4>1. 手點的好抓面朝哪裡？</h4>
+                            <ul>
+                                <li>朝外側 <a class="climb-link" href="#side">側拉</a></li>
+                                <li>朝身體中線 <a class="climb-link" href="#gaston">側拉變體：gaston（往外推開）</a></li>
+                                <li>朝下 <a class="climb-link" href="#under">反提</a></li>
+                                <li>圓滑沒邊 <a class="climb-link" href="#open">開掌</a></li>
+                                <li>兩側都摸得到 <a class="climb-link" href="#pinch">捏</a></li>
+                                <li>已在肩膀以下 <a class="climb-link" href="#press">撐推</a></li>
+                            </ul>
+                        </div>
+                        <div class="climb-ask">
+                            <h4>2. 放開手，身體會怎樣？</h4>
+                            <ul>
+                                <li>旋開，腳點低 <a class="climb-link" href="#insideflag">旗式：inside flag（前面穿）</a></li>
+                                <li>旋開，腳點高 <a class="climb-link" href="#flag">旗式：back flag（後面穿）</a></li>
+                                <li>旋開，還要往那側走 <a class="climb-link" href="#swap">換腳</a></li>
+                                <li>髖部往外掉 <a class="climb-link" href="#hip">側身</a></li>
+                                <li>仰角上腳會掉 <a class="climb-link" href="#heel">勾腳跟</a></li>
+                                <li>出手後甩開 <a class="climb-link" href="#toe">勾腳尖</a></li>
+                            </ul>
+                        </div>
+                        <div class="climb-ask">
+                            <h4>3. 離下一點還差多遠？</h4>
+                            <ul>
+                                <li>差一點，有高腳點 <a class="climb-link" href="#high">高跨步</a></li>
+                                <li>差一截 <a class="climb-link" href="#hip">側身</a></li>
+                                <li>差一個手掌 <a class="climb-link" href="#dead">Deadpoint</a></li>
+                                <li>完全搆不到 <a class="climb-link" href="#dyno">Dyno</a></li>
+                                <li>中間有爛點 <a class="climb-link" href="#bump">點跳（bump）</a></li>
+                            </ul>
+                        </div>
+                        <div class="climb-ask">
+                            <h4>4. 哪個最省力又退得回來？</h4>
+                            <ul>
+                                <li>目標小，要抓準 <a class="climb-link" href="#lock">鎖定</a></li>
+                                <li>想休息 <a class="climb-link" href="#frog">蛙式</a></li>
+                                <li>先確認重心到位 <a class="climb-link" href="/bouldering/2026/bouldering_route_reading.html#cg4">讀線篇：先移重心，再出手</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="anchor.2-2"></div>
+                    <h3>兩個動作都行時，怎麼選</h3>
+                    <div class="interactive-climb">
+                        <table>
+                            <thead><tr><th>猶豫</th><th>選前者</th><th>選後者</th></tr></thead>
+                            <tbody>
+                                <tr><td>inside／back flag</td><td>腳點低，前面有空間</td><td>腳點高，前面穿不過</td></tr>
+                                <tr><td>側拉／gaston</td><td>好抓面朝外側</td><td>好抓面朝身體中線</td></tr>
+                                <tr><td>勾腳尖／bicycle</td><td>只有一腳搆得到</td><td>突出的點，兩腳都碰得到</td></tr>
+                                <tr><td>上／下交叉</td><td>目標比支撐手高</td><td>目標比支撐手低</td></tr>
+                                <tr><td>深折／淺折</td><td>腳點分得很開</td><td>腳點普通，或想保護膝蓋</td></tr>
+                                <tr><td>旗式／換腳</td><td>只走一步，腳點又小</td><td>接下來還要往那側走</td></tr>
+                                <tr><td>側身／折膝</td><td>兩腳點靠近，或膝蓋不適</td><td>仰角，兩腳點分得開</td></tr>
+                                <tr><td>鎖定／Deadpoint</td><td>支撐手好，目標點小</td><td>支撐手差，撐不久</td></tr>
+                                <tr><td>Deadpoint／Dyno</td><td>腳留得住</td><td>腳站直也搆不到</td></tr>
+                                <tr><td>高跨步／勾腳跟</td><td>斜板、垂直牆</td><td>仰角、稜線</td></tr>
+                                <tr><td>開掌／半扣</td><td>圓滑，或手指想省力</td><td>有明顯的小邊緣</td></tr>
+                                <tr><td>慢換腳／彈換</td><td>手點差，要穩</td><td>點太小，手點夠好</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="anchor.2-3"></div>
+                    <h3>怎麼練判斷力</h3>
+                    <p>在岩館挑同一步，刻意用三種做法各試一次，休息後再比較：哪一種手最省力、哪一種失敗還退得回來。選好後記下原因，下次讀線時先猜再驗證。</p>
+                </section>
+                <hr>
+
+                <section class="chapter3">
+                    <div id="anchor.3"></div>
+                    <h2 class="primary_header">動畫播放器</h2>
+                    <p>從選單挑動作，按播放連續看，或用 ◀ ▶ 一步一步看。粉紅圓點是重心，手腳的顏色越粉紅，代表出力越多。</p>
+                    <noscript><p>播放器需要開啟 JavaScript 才能使用。</p></noscript>
+                    <div class="interactive-climb climb-player" data-page="bouldering_technique">
+                        <div class="climb-pick">
+                            <button type="button" class="climb-prev-move" aria-label="上一個動作">‹</button>
+                            <select class="climb-select" aria-label="選擇動作"></select>
+                            <button type="button" class="climb-next-move" aria-label="下一個動作">›</button>
+                        </div>
+                        <div class="climb-main">
+                            <div class="climb-screen">
+                                <div class="climb-stage" tabindex="0" role="group" aria-label="動畫畫面，空白鍵播放或暫停，左右鍵換步驟">
+                                    <svg class="climb-svg" viewBox="0 0 240 260" role="img" aria-label="動作動畫"></svg>
+                                </div>
+                                <div class="climb-strip" aria-hidden="true"></div>
+                                <div class="climb-dots" aria-hidden="true"></div>
+                                <div class="climb-controls">
+                                    <button type="button" class="climb-prev-step" aria-label="上一步">◀</button>
+                                    <button type="button" class="climb-play climb-primary">播放</button>
+                                    <button type="button" class="climb-next-step" aria-label="下一步">▶</button>
+                                    <select class="climb-speed" aria-label="播放速度">
+                                        <option value="0.5">慢速</option>
+                                        <option value="1" selected>正常</option>
+                                        <option value="1.6">快速</option>
+                                    </select>
+                                </div>
+                                <div class="climb-toggles">
+                                    <label><input type="checkbox" class="climb-show-cg" checked>重心與垂直線</label>
+                                    <label><input type="checkbox" class="climb-show-path" checked>重心路徑</label>
+                                </div>
+                            </div>
+                            <div class="climb-info">
+                                <div class="climb-caption" aria-live="polite"></div>
+                                <div class="climb-load"></div>
+                            </div>
+                        </div>
+                        <details>
+                            <summary>全部步驟（<span class="climb-step-count"></span> 步）</summary>
+                            <ol class="climb-steps"></ol>
+                        </details>
+                        <div class="climb-close-up"></div>
+                        <div class="climb-card"></div>
+                        <div class="climb-compare"></div>
+                        <p class="climb-note">重心由人物各部位的概略比例算出，出力條是相對估計，不是測量值。人物是簡化示意，實際動作會因身高、岩點和牆面角度而不同。動態動作練習前先確認落地區沒有人，膝蓋、手指或肩膀疼痛就停。</p>
+                    </div>
+                </section>
+                <hr>
+
+                <section class="chapter4">
+                    <div id="anchor.4"></div>
+                    <h2 class="primary_header">免責聲明</h2>
+                    <ul>
+                        <li><span class="bold">內容性質</span>：本文是個人學習時整理的筆記，不是教練指導，也不是醫療或復健建議，不能取代現場教學。內容可能有錯，歡迎留言指正。</li>
+                        <li><span class="bold">動畫與數據</span>：重心位置和出力大小都是估計，不是測量值。人物是簡化示意，實際動作會因身高、體能、岩點和牆面角度而不同。</li>
+                        <li><span class="bold">訓練份量</span>：次數、秒數和組數只是一般起始值，請依自己的狀況減量。有舊傷、疾病或正在復健的人，請先詢問醫師或物理治療師。</li>
+                        <li><span class="bold">安全</span>：抱石有墜落和受傷的風險。請遵守岩館規則，練習前確認落地區淨空，手指、肩膀、膝蓋或其他部位疼痛就停。</li>
+                        <li><span class="bold">責任</span>：是否練習、怎麼練習，請自行評估並承擔風險。因參考本文而造成的受傷或損失，作者不負賠償責任。</li>
+                    </ul>
+                </section>
+
+            </article>
+            <hr>
+
+            <section class="other-file">
+                <h3>也可以看看以下文章</h3>
+                <ul>
+                    <li><a href="/bouldering/2026/bouldering_warmup_cooldown.html">暖身與收身</a></li>
+                    <li><a href="/bouldering/2026/bouldering_route_reading.html">讀線與重心</a></li>
+                    <li><a href="/bouldering/2026/bouldering_beginner_routes.html">入門路線 V2–V4</a></li>
+                    <li><a href="/bouldering/2026/bouldering_practice.html">情境練習</a></li>
+                </ul>
+            </section>
+            <script src="https://utteranc.es/client.js"
+                repo="Samcreator123/Samcreator123.github.io"
+                issue-term="https://samcreator123.github.io/bouldering/2026/bouldering_technique.html"
+                theme="preferred-color-scheme"
+                crossorigin="anonymous"
+                async>
+            </script>
+            <hr>
+            <div id="footer-template"></div>
+        </main>
+        <div id="sidebar"></div>
+    </div>
+    <script type="module" src="/js/Initialization/acticle-init.js"></script>
+    <script type="module" src="/js/interactive/bouldering_player.js"></script>
+</body>
+</html>

@@ -1,0 +1,557 @@
+/* 抱石動作播放器、情境練習與圖文，由 bouldering/2026/ 的抱石系列文章共用 */
+
+.light-theme .interactive-climb {
+    --climb-ok: #237a34;
+    --climb-no: #b3324a;
+}
+
+.dark-theme .interactive-climb {
+    --climb-ok: #7fd693;
+    --climb-no: #f29aa8;
+}
+
+/* 重設全站樣式 */
+.interactive-climb {
+    line-height: 1.7;
+    margin: 1.5rem 0;
+}
+
+.interactive-climb,
+.interactive-climb * {
+    box-sizing: border-box;
+}
+
+.interactive-climb p,
+.interactive-climb h3,
+.interactive-climb h4,
+.interactive-climb dl,
+.interactive-climb dd,
+.interactive-climb figure {
+    margin: 0;
+}
+
+.interactive-climb h3,
+.interactive-climb h4 {
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.interactive-climb svg {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+}
+
+.interactive-climb [hidden] {
+    display: none;
+}
+
+/* 按鈕、選單與連結 */
+.interactive-climb button,
+.interactive-climb select {
+    font: inherit;
+    color: var(--color);
+    background: var(--highlight);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    min-height: 44px;
+    min-width: 0;
+    padding: 0 12px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.interactive-climb button:hover,
+.interactive-climb select:hover {
+    border-color: var(--hover-color);
+}
+
+.interactive-climb .climb-primary {
+    color: var(--background-color);
+    background: var(--color);
+    font-weight: 700;
+}
+
+.interactive-climb button:focus-visible,
+.interactive-climb select:focus-visible,
+.interactive-climb input:focus-visible,
+.interactive-climb summary:focus-visible,
+.interactive-climb a:focus-visible,
+.interactive-climb .climb-stage:focus-visible {
+    outline: 3px solid var(--hover-color);
+    outline-offset: 2px;
+}
+
+.interactive-climb input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--hover-color);
+}
+
+.interactive-climb .climb-link {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid var(--hover-color);
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.interactive-climb .climb-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1rem;
+}
+
+/* 暖身、讀線、收身：左圖右文 */
+.interactive-climb .climb-item {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hr-color);
+}
+
+.interactive-climb .climb-item:last-child {
+    border-bottom: 0;
+}
+
+.interactive-climb .climb-item p {
+    margin-top: 4px;
+}
+
+.interactive-climb .climb-dose {
+    font-weight: 700;
+}
+
+.interactive-climb .climb-warn {
+    padding-left: 10px;
+    border-left: 3px solid var(--quote_border);
+    font-size: 0.95rem;
+}
+
+.interactive-climb figure svg {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.interactive-climb figcaption {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 80%;
+    color: var(--quote_color);
+}
+
+.interactive-climb ol {
+    margin: 1rem 0 0;
+    padding-left: 1.5em;
+}
+
+.interactive-climb table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.interactive-climb th,
+.interactive-climb td {
+    width: 33.3%;
+    padding: 9px 10px 9px 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--hr-color);
+}
+
+.interactive-climb th {
+    border-bottom: 2px solid var(--quote_border);
+}
+
+/* 怎麼選動作 */
+.interactive-climb .climb-ask {
+    margin-top: 1.5rem;
+}
+
+.interactive-climb .climb-ask ul {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.interactive-climb .climb-ask li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--hr-color);
+}
+
+.interactive-climb .climb-ask .climb-link {
+    text-align: right;
+}
+
+/* 播放器：依自身寬度切換版面，寬版雙欄，窄版在動畫下緣加字幕條 */
+.interactive-climb.climb-player {
+    container: climb-player / inline-size;
+}
+
+.interactive-climb.climb-player,
+.interactive-climb.climb-quiz {
+    scroll-margin-top: 1rem;
+}
+
+.interactive-climb .climb-pick {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 8px;
+    max-width: 460px;
+    margin: 0 auto 10px;
+}
+
+.interactive-climb .climb-pick select {
+    font-weight: 700;
+}
+
+.interactive-climb .climb-pick button {
+    padding: 0;
+    font-size: 1.3rem;
+}
+
+.interactive-climb .climb-stage,
+.interactive-climb.climb-quiz .climb-svg {
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+.interactive-climb .climb-dots {
+    display: flex;
+    gap: 4px;
+    max-width: 460px;
+    margin: 10px auto 0;
+}
+
+.interactive-climb .climb-dots > span,
+.interactive-climb .climb-bar {
+    display: block;
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--record-background-color);
+    overflow: hidden;
+}
+
+.interactive-climb .climb-dots > span > span,
+.interactive-climb .climb-bar > span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--hover-color);
+}
+
+.interactive-climb .climb-controls {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 52px auto;
+    gap: 8px;
+    max-width: 460px;
+    margin: 10px auto 0;
+}
+
+.interactive-climb .climb-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    max-width: 460px;
+    margin: 6px auto 0;
+}
+
+.interactive-climb label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+/* 預留高度，播放時下方內容才不會一直跳動 */
+.interactive-climb .climb-caption {
+    min-height: 12rem;
+    margin-top: 1rem;
+}
+
+.interactive-climb .climb-strip {
+    max-width: 460px;
+    min-height: 6.5rem;
+    margin: 6px auto 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--highlight);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.interactive-climb .climb-strip .climb-step-title {
+    font-size: 1.05rem;
+}
+
+/* 字幕條已經顯示步數、標題和第一列，下方說明只留給螢幕閱讀器 */
+.interactive-climb .climb-info .climb-count,
+.interactive-climb .climb-info .climb-step-title,
+.interactive-climb .climb-info dt:first-of-type,
+.interactive-climb .climb-info dd:first-of-type {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@container climb-player (min-width: 500px) {
+    .interactive-climb .climb-main {
+        display: grid;
+        grid-template-columns: min(320px, 52%) minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+    }
+
+    .interactive-climb .climb-strip {
+        display: none;
+    }
+
+    .interactive-climb .climb-caption {
+        min-height: 0;
+        margin-top: 0;
+    }
+
+    .interactive-climb .climb-info .climb-count,
+    .interactive-climb .climb-info .climb-step-title,
+    .interactive-climb .climb-info dt:first-of-type,
+    .interactive-climb .climb-info dd:first-of-type {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+        white-space: normal;
+    }
+
+    .interactive-climb .climb-info .climb-load {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.interactive-climb .climb-count,
+.interactive-climb .climb-number {
+    font-size: 0.85rem;
+    color: var(--quote_color);
+}
+
+.interactive-climb .climb-step-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.interactive-climb .climb-bad {
+    color: var(--climb-no);
+}
+
+.interactive-climb dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 6px 14px;
+    margin-top: 8px;
+}
+
+.interactive-climb dt {
+    font-weight: 700;
+}
+
+.interactive-climb dd ol {
+    margin: 0;
+}
+
+.interactive-climb .climb-load {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+}
+
+.interactive-climb .climb-load[hidden] {
+    display: none;
+}
+
+.interactive-climb details {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--hr-color);
+    border-bottom: 1px solid var(--hr-color);
+}
+
+.interactive-climb summary {
+    padding: 8px 0;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.interactive-climb .climb-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.interactive-climb .climb-steps button {
+    display: block;
+    width: 100%;
+    padding: 9px 10px;
+    text-align: left;
+    background: none;
+    border-top: 1px solid var(--hr-color);
+    border-radius: 0;
+}
+
+.interactive-climb .climb-steps button[aria-current] {
+    background: var(--highlight);
+}
+
+.interactive-climb .climb-steps button span {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.interactive-climb .climb-close-up {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    margin-top: 1.5rem;
+}
+
+.interactive-climb .climb-close-up[hidden] {
+    display: none;
+}
+
+.interactive-climb .climb-card,
+.interactive-climb .climb-compare {
+    margin-top: 1.5rem;
+}
+
+.interactive-climb .climb-card label {
+    margin-top: 8px;
+    font-weight: 700;
+}
+
+.interactive-climb .climb-compare > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.interactive-climb .climb-compare a {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.interactive-climb .climb-compare a[aria-current] {
+    font-weight: 700;
+}
+
+.interactive-climb .climb-compare svg {
+    margin-bottom: 6px;
+}
+
+.interactive-climb .climb-compare a[aria-current] svg {
+    outline: 3px solid var(--hover-color);
+}
+
+.interactive-climb .climb-note {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--quote_color);
+}
+
+/* 情境練習 */
+.interactive-climb .climb-number {
+    margin-top: 12px;
+}
+
+.interactive-climb .climb-question {
+    font-size: 1.15rem;
+    font-weight: 700;
+    outline: none;
+}
+
+.interactive-climb .climb-options {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.interactive-climb .climb-options button {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    background: var(--background-color);
+    border: 2px solid var(--quote_border);
+}
+
+.interactive-climb .climb-options button:hover {
+    border-color: var(--hover-color);
+}
+
+.interactive-climb .climb-options button[aria-disabled] {
+    cursor: default;
+}
+
+.interactive-climb .climb-options button.climb-ok {
+    border-color: var(--climb-ok);
+}
+
+.interactive-climb .climb-options button.climb-no {
+    border-color: var(--climb-no);
+}
+
+.interactive-climb .climb-options button span {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+.interactive-climb .climb-answer {
+    margin-top: 12px;
+}
+
+.interactive-climb .climb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .interactive-climb .climb-item,
+    .interactive-climb .climb-close-up {
+        grid-template-columns: 140px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .interactive-climb .climb-load {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .interactive-climb,
+    .interactive-climb * {
+        transition: none;
+        animation: none;
+    }
+}
