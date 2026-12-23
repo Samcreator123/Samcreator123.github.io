@@ -4,15 +4,18 @@ class CodeSnippet{
         const copyButtons = document.querySelectorAll(button);
 
         copyButtons.forEach(button => {
+            const original_text = button.textContent;
+            let reset_timer;
+
             button.addEventListener('click', function() {
                 const codeContainer = button.closest(element);
                 const codeElement = codeContainer.querySelector(class_of_code);
                 const codeText = codeElement.textContent.trim();
         
                 navigator.clipboard.writeText(codeText).then(() => {
-                    const original_text = button.textContent;
+                    clearTimeout(reset_timer);
                     button.textContent = 'copied successfully!';
-                    setTimeout(() => {
+                    reset_timer = setTimeout(() => {
                         button.textContent = original_text;
                     }, 1000);
                 }).catch(err => {

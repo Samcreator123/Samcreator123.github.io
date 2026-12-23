@@ -227,6 +227,15 @@ section.outline li {
     text-indent: 0.8rem;
 }
 
+section.outline a {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.toc-toggle {
+    display: none;
+}
+
 section.high-light {
     background: var(--highlight);
 }
@@ -236,5 +245,56 @@ section.high-light {
     #sidebar,
     #outline {
         display: none;
+    }
+
+    .toc-toggle {
+        display: block;
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        z-index: 20;
+        padding: 0.5rem 1rem;
+        font: inherit;
+        font-size: 0.9rem;
+        color: var(--color);
+        background-color: var(--background-color);
+        border: 1px solid var(--color);
+        border-radius: 2rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+    }
+
+    .note-content #outline.open {
+        display: block;
+        position: fixed;
+        right: 1rem;
+        bottom: 4.5rem;
+        z-index: 20;
+        box-sizing: border-box;
+        width: min(325px, calc(100vw - 2rem));
+        max-width: none;
+        max-height: 65vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0.5rem 1rem;
+        background-color: var(--background-color);
+        border: 1px solid var(--hr-color);
+        border-radius: 1rem;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    #outline section.outline {
+        position: static;
+        margin: 0;
+        padding: 0;
+    }
+
+    div[id*="anchor"] {
+        scroll-margin-top: 1rem;
+    }
+
+    /* 避免浮動按鈕蓋住頁尾 */
+    #footer-template {
+        padding-bottom: 4rem;
     }
 }

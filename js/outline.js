@@ -20,11 +20,15 @@ class Outline {
         let outlinesDic = this.#turnIntoDictionary('.', 1, this.#findElementMatchPattern(this.#patternOfOutline));
 
         for (let key in outlinesDic) {
-            let outlineId = outlinesDic[key];
-            document.getElementById(outlineId).addEventListener('click', () => {
-                let anchorId = anchorDic[key];
+            let outlineElement = document.getElementById(outlinesDic[key]);
+            let anchorId = anchorDic[key];
 
-                if (!anchorId) return;
+            if (!anchorId) continue;
+            // 有 href 才能用鍵盤聚焦與按 Enter
+            outlineElement.setAttribute('href', `#${anchorId}`);
+
+            outlineElement.addEventListener('click', (e) => {
+                e.preventDefault();
                 // 長一樣的拼裝再一起
                 let anchorElement = document.getElementById(anchorId);
 
@@ -33,8 +37,45 @@ class Outline {
 
                 // 高亮離錨點最近的section
                 this.#setNearestSectionHightLight(anchorElement, 2000);
+
+                // 焦點移到目標段落，下一次 Tab 從這裡接著走
+                anchorElement.setAttribute('tabindex', '-1');
+                anchorElement.focus({ preventScroll: true });
             })
         }
+    }
+
+    // 窄螢幕的目錄開關按鈕，寬螢幕由 CSS 隱藏
+    setToggleButton(panelId) {
+        const panel = document.getElementById(panelId);
+        if (!panel || !panel.querySelector('a[href]')) return;
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'toc-toggle';
+        button.textContent = '☰ 目錄';
+        button.setAttribute('aria-controls', panelId);
+        button.setAttribute('aria-expanded', 'false');
+        panel.before(button);
+
+        const setOpen = (isOpen) => {
+            panel.classList.toggle('open', isOpen);
+            button.setAttribute('aria-expanded', String(isOpen));
+        };
+
+        button.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+
+        // 選了項目或點到面板外就收合
+        document.addEventListener('click', (e) => {
+            if (button.contains(e.target)) return;
+            if (!panel.contains(e.target) || e.target.closest('a[href]')) setOpen(false);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape' || !panel.classList.contains('open')) return;
+            setOpen(false);
+            button.focus();
+        });
     }
 
     #findElementMatchPattern(patterns) {

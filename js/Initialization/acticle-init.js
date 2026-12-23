@@ -34,4 +34,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const outline = new Outline('^outline.*$', '^anchor.*$');
     outline.setGoToLogic();
+    outline.setToggleButton('outline');
 });
